@@ -1,0 +1,4 @@
+[
+  { "id": "D001", "code": "NC-REQ-26001", "buyerId": "slaughter", "buyerName": "李万福", "breed": "外三元", "weightMin": 110, "weightMax": 130, "quantity": 220, "priceMin": 15.0, "priceMax": 16.2, "location": "南充市高坪区", "paymentTerm": "现结", "arriveBy": "2026-12-11", "cycle": "按日", "status": "matching", "createdAt": "2026-12-06 09:40" },
+  { "id": "D002", "code": "NC-REQ-26002", "buyerId": "slaughter", "buyerName": "李万福", "breed": "内三元", "weightMin": 100, "weightMax": 120, "quantity": 150, "priceMin": 14.5, "priceMax": 15.6, "location": "南充市高坪区", "paymentTerm": "账期", "arriveBy": "2026-12-13", "cycle": "按周", "status": "matching", "createdAt": "2026-12-06 10:20" }
+]

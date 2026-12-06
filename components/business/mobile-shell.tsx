@@ -1,0 +1,85 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { mobileTabsFor } from "@/lib/menus";
+import { MOCK_DATA, useAppStore, useCurrentRole } from "@/lib/store";
+import { RoleSwitcher } from "@/components/business/role-switcher";
+
+/** 移动端外壳：375–430px 居中、顶部标题栏、底部 4 tab */
+export function MobileShell({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const role = useCurrentRole();
+  const roleId = useAppStore((s) => s.currentRoleId);
+  const tabs = mobileTabsFor(roleId);
+  const unread = MOCK_DATA.messages.filter((m) => !m.read).length;
+  const isHome = pathname === "/m";
+
+  return (
+    <div className="min-h-screen bg-page">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-mobile flex-col bg-page shadow-[0_0_40px_rgba(0,0,0,0.06)]">
+        <header className="sticky top-0 z-30 flex min-h-14 items-center justify-between gap-2 border-b border-line bg-white px-3">
+          <div className="flex min-w-0 items-center gap-2">
+            {!isHome && (
+              <Link href="/m" className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-page" aria-label="返回">
+                <ArrowLeft className="h-5 w-5 text-ink" />
+              </Link>
+            )}
+            <div className="min-w-0">
+              <h1 className="truncate text-base font-bold text-ink">{title}</h1>
+              {subtitle && <p className="truncate text-xs text-muted">{subtitle}</p>}
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="relative text-xl" aria-label="消息">
+              🔔
+              {unread > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-money px-1 text-[10px] font-bold text-white">
+                  {unread}
+                </span>
+              )}
+            </span>
+            <RoleSwitcher />
+          </div>
+        </header>
+
+        <main className="flex-1 safe-bottom">{children}</main>
+
+        <nav className="fixed bottom-0 z-30 w-full max-w-mobile border-t border-line bg-white">
+          <div className="grid grid-cols-4">
+            {tabs.map((tab) => {
+              const active = tab.href === "/m" ? pathname === "/m" : pathname.startsWith(tab.href);
+              const Icon = tab.icon;
+              return (
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  className={cn(
+                    "flex min-h-touch flex-col items-center justify-center gap-1 py-2 text-sm",
+                    active ? "text-brand" : "text-muted",
+                  )}
+                >
+                  <Icon className="h-6 w-6" strokeWidth={active ? 2.2 : 1.8} />
+                  <span className="font-semibold">{tab.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+          <p className="pb-1 text-center text-[11px] text-muted">
+            当前角色：{role.name} · {role.subjectType}
+          </p>
+        </nav>
+      </div>
+    </div>
+  );
+}

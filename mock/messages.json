@@ -1,0 +1,7 @@
+[
+  { "id": "MSG001", "type": "计划申报", "title": "出栏计划已提交", "content": "NC-PLAN-26002 已提交，审核通过后可确认可售。", "read": false, "createdAt": "2026-12-06 08:30" },
+  { "id": "MSG002", "type": "撮合结果", "title": "撮合成功通知", "content": "NC-PLAN-26001 与 NC-REQ-26001 撮合成功，请查看电子交易确认单。", "read": false, "createdAt": "2026-12-06 11:00" },
+  { "id": "MSG003", "type": "交割提醒", "title": "交割到期提醒", "content": "订单 NC-TRADE-26002 约定 12-12 到场，请提前准备票证。", "read": true, "createdAt": "2026-12-10 08:00" },
+  { "id": "MSG004", "type": "结算通知", "title": "结算完成", "content": "订单 NC-TRADE-26001 已完成结算，金额 370188 元。", "read": true, "createdAt": "2026-12-09 10:00" },
+  { "id": "MSG005", "type": "价格预警", "title": "价格异动提醒", "content": "内三元指导价连续 3 日下行，请关注。", "read": false, "createdAt": "2026-12-06 07:30" }
+]

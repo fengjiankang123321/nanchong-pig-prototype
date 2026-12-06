@@ -1,0 +1,6 @@
+[
+  { "breed": "外三元", "weightBand": "110-130kg", "min": 15.2, "max": 16.2, "trend": "flat" },
+  { "breed": "外三元", "weightBand": "130kg以上", "min": 15.6, "max": 16.5, "trend": "up" },
+  { "breed": "内三元", "weightBand": "100-120kg", "min": 14.6, "max": 15.6, "trend": "down" },
+  { "breed": "土杂", "weightBand": "90-110kg", "min": 14.0, "max": 14.9, "trend": "flat" }
+]

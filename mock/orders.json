@@ -1,0 +1,34 @@
+[
+  {
+    "id": "O001", "code": "NC-TRADE-26001", "planId": "P001", "demandId": "D001",
+    "sellerId": "farmer", "sellerName": "张建国", "buyerId": "slaughter", "buyerName": "李万福",
+    "breed": "外三元", "quantity": 200, "totalKg": 24000, "priceYuan": 15.6, "priceMode": "区间",
+    "amountYuan": 374400, "location": "南充市高坪区", "deliverDate": "2026-12-10", "paymentTerm": "现结",
+    "status": "completed",
+    "delivery": { "quarantineCert": "Q20261208001", "testReport": "T20261208001", "earTag": "5103001-5103200", "vehicleNo": "川R·A1234", "carrier": "南充顺达物流", "reweightKg": 23850, "deductionKg": 120, "qualityResult": "验收合格" },
+    "settlement": { "statementNo": "NC-DZ-26001", "settleWeightKg": 23730, "amountYuan": 370188, "invoiceType": "增值税普通发票", "paymentTerm": "现结" },
+    "timeline": [
+      { "status": "pending", "label": "待确认", "time": "2026-12-06 11:00", "operator": "系统" },
+      { "status": "to_deliver", "label": "待交割", "time": "2026-12-06 14:20", "operator": "李万福" },
+      { "status": "delivering", "label": "交割中", "time": "2026-12-08 08:10", "operator": "张建国" },
+      { "status": "to_settle", "label": "待结算", "time": "2026-12-08 16:30", "operator": "平台运营专员" },
+      { "status": "completed", "label": "已完成", "time": "2026-12-09 10:00", "operator": "平台运营专员" }
+    ],
+    "ratingDone": true, "createdAt": "2026-12-06 11:00"
+  },
+  {
+    "id": "O002", "code": "NC-TRADE-26002", "planId": "P003", "demandId": "D002",
+    "sellerId": "broker", "sellerName": "陈志强", "buyerId": "slaughter", "buyerName": "李万福",
+    "breed": "土杂", "quantity": 80, "totalKg": 8000, "priceYuan": 14.5, "priceMode": "区间",
+    "amountYuan": 116000, "location": "南充市高坪区", "deliverDate": "2026-12-12", "paymentTerm": "账期",
+    "status": "delivering",
+    "delivery": { "quarantineCert": "Q20261210002", "testReport": "T20261210002", "earTag": "5103101-5103180", "vehicleNo": "川R·B5678", "carrier": "嘉陵运输", "reweightKg": null, "deductionKg": 0, "qualityResult": "" },
+    "settlement": { "statementNo": "", "settleWeightKg": 0, "amountYuan": 0, "invoiceType": "", "paymentTerm": "账期30天" },
+    "timeline": [
+      { "status": "pending", "label": "待确认", "time": "2026-12-09 09:00", "operator": "系统" },
+      { "status": "to_deliver", "label": "待交割", "time": "2026-12-09 15:00", "operator": "李万福" },
+      { "status": "delivering", "label": "交割中", "time": "2026-12-10 07:40", "operator": "陈志强" }
+    ],
+    "ratingDone": false, "createdAt": "2026-12-09 09:00"
+  }
+]

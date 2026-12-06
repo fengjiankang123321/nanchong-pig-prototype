@@ -1,0 +1,4 @@
+[
+  { "id": "M001", "code": "NC-MATCH-26001", "planCode": "NC-PLAN-26001", "demandCode": "NC-REQ-26001", "sellerName": "张建国", "buyerName": "李万福", "factors": { "区域半径": 92, "体重匹配": 95, "数量匹配": 90, "价格交集": 88, "履约信用": 92, "历史合作": 75 }, "score": 90.2, "priceYuan": 15.6, "result": "撮合成功", "createdAt": "2026-12-06 10:58" },
+  { "id": "M002", "code": "NC-MATCH-26002", "planCode": "NC-PLAN-26003", "demandCode": "NC-REQ-26002", "sellerName": "陈志强", "buyerName": "李万福", "factors": { "区域半径": 85, "体重匹配": 80, "数量匹配": 70, "价格交集": 90, "履约信用": 80, "历史合作": 60 }, "score": 79.5, "priceYuan": 14.5, "result": "撮合成功", "createdAt": "2026-12-09 08:55" }
+]

@@ -1,0 +1,5 @@
+[
+  { "id": "L001", "module": "出栏计划", "action": "审核通过", "operator": "平台运营专员", "target": "NC-PLAN-26001", "createdAt": "2026-12-06 09:30" },
+  { "id": "L002", "module": "智能撮合", "action": "执行撮合", "operator": "平台运营专员", "target": "NC-MATCH-26001", "createdAt": "2026-12-06 10:58" },
+  { "id": "L003", "module": "订单", "action": "完成结算", "operator": "平台运营专员", "target": "NC-TRADE-26001", "createdAt": "2026-12-09 10:00" }
+]

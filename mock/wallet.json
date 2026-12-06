@@ -1,0 +1,5 @@
+[
+  { "id": "W001", "direction": "in", "amountYuan": 370188, "counterparty": "李万福", "summary": "订单 NC-TRADE-26001 货款结算", "createdAt": "2026-12-09 10:00" },
+  { "id": "W002", "direction": "out", "amountYuan": 1200, "counterparty": "南充顺达物流", "summary": "订单 NC-TRADE-26001 代办运输费", "createdAt": "2026-12-08 12:00" },
+  { "id": "W003", "direction": "in", "amountYuan": 30000, "counterparty": "平台授信", "summary": "账期额度到账", "createdAt": "2026-12-01 09:00" }
+]

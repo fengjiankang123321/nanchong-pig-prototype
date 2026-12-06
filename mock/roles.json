@@ -1,0 +1,7 @@
+[
+  { "id": "farmer", "name": "张建国", "subjectType": "养殖主体", "tier": "中型（500-2000头）", "creditScore": 92, "phone": "13800138001", "region": "南充市顺庆区", "certName": "动物防疫条件合格证", "certExpireDate": "2027-06-30", "verified": true, "blacklisted": false },
+  { "id": "slaughter", "name": "李万福", "subjectType": "屠宰企业", "tier": "定点屠宰", "creditScore": 95, "phone": "13800138002", "region": "南充市高坪区", "certName": "生猪定点屠宰证", "certExpireDate": "2027-09-20", "verified": true, "blacklisted": false },
+  { "id": "broker", "name": "陈志强", "subjectType": "经纪人", "tier": "备案经纪", "creditScore": 80, "phone": "13800138003", "region": "南充市嘉陵区", "certName": "经纪备案证明", "certExpireDate": "2026-12-31", "verified": true, "blacklisted": false },
+  { "id": "operator", "name": "平台运营专员", "subjectType": "平台运营方", "tier": "运营", "creditScore": 100, "phone": "—", "region": "南充市", "certName": "—", "certExpireDate": "—", "verified": true, "blacklisted": false },
+  { "id": "regulator", "name": "市农业农村局", "subjectType": "管理端用户", "tier": "监管", "creditScore": 100, "phone": "—", "region": "南充市", "certName": "—", "certExpireDate": "—", "verified": true, "blacklisted": false }
+]
