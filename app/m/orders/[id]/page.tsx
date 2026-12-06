@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import { Check, Clock, FileCheck2, Scale, Truck, X } from "lucide-react";
+import { AlertTriangle, Check, Clock, FileCheck2, Scale, Truck, X } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { BigButton } from "@/components/business/big-button";
@@ -11,23 +11,30 @@ import { MoneyText } from "@/components/business/money-text";
 import { WeightText } from "@/components/business/weight-text";
 import { StepBar } from "@/components/business/step-bar";
 import { FormField } from "@/components/business/form-field";
-import { useAppStore } from "@/lib/store";
-import { calcSettlement, FLOW_STEPS, STATUS_STEP, nextActionLabel } from "@/lib/domain";
+import { MOCK_DATA, useAppStore } from "@/lib/store";
+import { calcSettlement, FLOW_STEPS, STATUS_STEP, nextActionLabel, todayText } from "@/lib/domain";
 import type { DeliveryInput } from "@/lib/store";
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-line py-2.5 last:border-0">
-      <span className="shrink-0 text-sm text-muted">{label}</span>
+      <span className="shrink-0 text-base text-muted">{label}</span>
       <span className="text-right text-base font-semibold text-ink">{value}</span>
     </div>
   );
+}
+
+function daysUntil(dueDate: string): number {
+  const today = new Date(`${todayText()}T00:00:00`);
+  const due = new Date(`${dueDate}T00:00:00`);
+  return Math.round((due.getTime() - today.getTime()) / 86400000);
 }
 
 export default function OrderDetailPage() {
   const params = useParams<{ id: string }>();
   const order = useAppStore((s) => s.orders.find((o) => o.id === params.id));
   const roleId = useAppStore((s) => s.currentRoleId);
+  const tickets = useAppStore((s) => s.tickets);
   const advanceOrder = useAppStore((s) => s.advanceOrder);
   const showToast = useAppStore((s) => s.showToast);
 
@@ -46,6 +53,8 @@ export default function OrderDetailPage() {
   }
 
   const action = nextActionLabel(order.status, roleId);
+  const ticket = tickets.find((t) => t.orderCode === order.code);
+  const creditOrder = MOCK_DATA.creditOrders.find((c) => c.orderCode === order.code);
 
   const doConfirm = () => {
     advanceOrder(order.id, "confirm");
@@ -126,6 +135,21 @@ export default function OrderDetailPage() {
         <Row label="约定交期" value={order.deliverDate} />
       </Card>
 
+      {order.status === "abnormal" && (
+        <Card className="border-red-200 bg-red-50/50">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-5 w-5 text-red-600" />
+            <p className="text-base font-bold text-red-700">异常工单处理中</p>
+          </div>
+          <div className="mt-2">
+            <Row label="工单编号" value={ticket?.id ?? "暂无"} />
+            <Row label="处理状态" value={ticket?.status ?? "待处理"} />
+            <Row label="处理意见" value={ticket?.handleNote || "等待运营人员核实"} />
+            <Row label="异常说明" value={order.delivery.qualityResult || "等待复核"} />
+          </div>
+        </Card>
+      )}
+
       {order.status === "pending" && action && (
         <BigButton onClick={doConfirm}>{action}</BigButton>
       )}
@@ -169,7 +193,7 @@ export default function OrderDetailPage() {
                 <button
                   type="button"
                   onClick={() => { URL.revokeObjectURL(previewImage); setPreviewImage(null); }}
-                  className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-white"
+                  className="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white"
                   aria-label="移除图片"
                 >
                   <X className="h-4 w-4" />
@@ -217,7 +241,15 @@ export default function OrderDetailPage() {
         <Card className="space-y-3">
           <p className="text-base font-bold text-ink">待结算</p>
           <Row label="结算重量" value={<WeightText value={order.settlement.settleWeightKg || order.delivery.reweightKg || order.totalKg} />} />
-          <Row label="应付金额" value={<MoneyText value={order.amountYuan} size="small" />} />
+          <Row label="应付金额" value={<MoneyText value={order.settlement.amountYuan || order.amountYuan} size="small" />} />
+          {creditOrder && !creditOrder.settled && (
+            <div className="rounded-xl bg-amber-50 p-3">
+              <p className="text-base font-bold text-amber-800">账期还款提醒</p>
+              <Row label="到期日" value={creditOrder.dueDate} />
+              <Row label="剩余天数" value={`${daysUntil(creditOrder.dueDate)} 天`} />
+              <Row label="已用授信" value={<MoneyText value={creditOrder.amountYuan} size="small" />} />
+            </div>
+          )}
           <BigButton onClick={doPay}>确认付款并开票</BigButton>
         </Card>
       )}
@@ -246,7 +278,7 @@ export default function OrderDetailPage() {
           {order.timeline.map((item, index) => (
             <div key={`${item.status}-${index}`} className="flex gap-3">
               <div className="flex flex-col items-center">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-base font-bold text-white">
                   {index + 1}
                 </span>
                 {index < order.timeline.length - 1 && <span className="w-px flex-1 bg-line" />}

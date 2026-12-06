@@ -7,6 +7,7 @@ import {
 } from "recharts";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { TabStrip, type TabItem } from "@/components/business/tab-strip";
+import { EmptyState } from "@/components/business/empty-state";
 import { useAppStore } from "@/lib/store";
 import type { GuidePrice } from "@/lib/types";
 
@@ -75,14 +76,14 @@ export default function MarketPage() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="date" tick={{ fontSize: 11 }} interval={5} />
-                <YAxis domain={["dataMin - 0.3", "dataMax + 0.3"]} tick={{ fontSize: 11 }} />
+                <XAxis dataKey="date" tick={{ fontSize: 16 }} interval={5} />
+                <YAxis domain={["dataMin - 0.3", "dataMax + 0.3"]} tick={{ fontSize: 16 }} />
                 <Tooltip formatter={(value) => [`¥${Number(value).toFixed(2)}`, "价格"]} />
                 <Line type="monotone" dataKey="price" stroke="#15803d" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           ) : (
-            <p className="flex h-full items-center justify-center text-sm text-muted">该品种暂无行情数据</p>
+            <EmptyState title="该品种暂无行情数据" description="切换品种查看已有 30 日走势" />
           )}
         </div>
       </Card>

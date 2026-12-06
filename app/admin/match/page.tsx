@@ -6,6 +6,7 @@ import { Card, SectionTitle } from "@/components/ui/card";
 import { Pill, TableBox } from "@/components/business/admin-ui";
 import { MatchScoreBar } from "@/components/business/match-score-bar";
 import { BigButton } from "@/components/business/big-button";
+import { EmptyState } from "@/components/business/empty-state";
 import { MOCK_DATA, useAppStore } from "@/lib/store";
 import { buildMatchCandidates, MATCH_FACTOR_KEYS, weightPercent, type MatchFactorKey } from "@/lib/domain";
 import { cn } from "@/lib/utils";
@@ -110,7 +111,7 @@ export default function AdminMatchPage() {
             <p className="text-base text-muted">点「手动执行撮合」生成候选结果</p>
           </div>
         ) : candidates.length === 0 ? (
-          <p className="py-10 text-center text-base text-muted">暂无在池计划可供撮合</p>
+          <EmptyState title="暂无在池计划可供撮合" description="请先在移动端申报并确认可售" />
         ) : (
           <div className="space-y-4">
             <TableBox>

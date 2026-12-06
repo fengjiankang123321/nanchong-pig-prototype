@@ -26,7 +26,7 @@ export function ListCard({
     >
       <div className="min-w-0 flex-1">
         <div className="text-base font-semibold text-ink">{title}</div>
-        {subtitle && <div className="mt-0.5 text-sm text-muted">{subtitle}</div>}
+        {subtitle && <div className="mt-0.5 text-base text-muted">{subtitle}</div>}
       </div>
       {right && <div className="shrink-0">{right}</div>}
     </Tag>

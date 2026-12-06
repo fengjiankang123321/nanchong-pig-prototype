@@ -3,5 +3,7 @@
   { "id": "MSG002", "type": "撮合结果", "title": "撮合成功通知", "content": "NC-PLAN-26001 与 NC-REQ-26001 撮合成功，请查看电子交易确认单。", "read": false, "createdAt": "2026-12-06 11:00" },
   { "id": "MSG003", "type": "交割提醒", "title": "交割到期提醒", "content": "订单 NC-TRADE-26002 约定 12-12 到场，请提前准备票证。", "read": true, "createdAt": "2026-12-10 08:00" },
   { "id": "MSG004", "type": "结算通知", "title": "结算完成", "content": "订单 NC-TRADE-26001 已完成结算，金额 370188 元。", "read": true, "createdAt": "2026-12-09 10:00" },
-  { "id": "MSG005", "type": "价格预警", "title": "价格异动提醒", "content": "内三元指导价连续 3 日下行，请关注。", "read": false, "createdAt": "2026-12-06 07:30" }
+  { "id": "MSG005", "type": "价格预警", "title": "价格异动提醒", "content": "内三元指导价连续 3 日下行，请关注。", "read": false, "createdAt": "2026-12-06 07:30" },
+  { "id": "MSG006", "type": "异常预警", "title": "复磅差异待复核", "content": "订单 NC-TRADE-26003 复磅差异超过 2%，工单 T003 处理中。", "read": false, "createdAt": "2026-12-05 16:25" },
+  { "id": "MSG007", "type": "账期提醒", "title": "账期即将到期", "content": "订单 NC-TRADE-26004 账期将于 2026-12-08 到期，金额 251944 元。", "read": false, "createdAt": "2026-12-06 09:00" }
 ]

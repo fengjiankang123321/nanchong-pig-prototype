@@ -161,6 +161,41 @@ interface AppState {
 const now = () => nowText();
 const newId = (prefix: string) => `${prefix}${Date.now().toString(36).toUpperCase()}`;
 
+/** 第 4 步演示样本：老版本 localStorage 升级时按 id 补齐，不覆盖用户已有操作 */
+const DEMO_ORDER_IDS = ["O001", "O003", "O004"];
+const DEMO_TICKET_IDS = ["T003"];
+const DEMO_MESSAGE_IDS = ["MSG006", "MSG007"];
+
+function withDemoRecords(old: Partial<AppState>): AppState {
+  const orders = old.orders ?? clone(MOCK_DATA.orders);
+  const tickets = old.tickets ?? clone(MOCK_DATA.tickets);
+  const messages = old.messages ?? clone(MOCK_DATA.messages);
+  const orderIds = new Set(orders.map((o) => o.id));
+  const ticketIds = new Set(tickets.map((t) => t.id));
+  const messageIds = new Set(messages.map((m) => m.id));
+  return {
+    ...old,
+    orders: [
+      ...MOCK_DATA.orders.filter((o) => DEMO_ORDER_IDS.includes(o.id) && !orderIds.has(o.id)),
+      ...orders,
+    ],
+    tickets: [
+      ...MOCK_DATA.tickets.filter((t) => DEMO_TICKET_IDS.includes(t.id) && !ticketIds.has(t.id)),
+      ...tickets,
+    ],
+    messages: [
+      ...MOCK_DATA.messages.filter((m) => DEMO_MESSAGE_IDS.includes(m.id) && !messageIds.has(m.id)),
+      ...messages,
+    ],
+    roles: old.roles ?? clone(MOCK_DATA.roles),
+    guides: old.guides ?? clone(MOCK_DATA.guides),
+    prices: old.prices ?? clone(MOCK_DATA.prices),
+    notices: old.notices ?? clone(MOCK_DATA.notices),
+    weights: old.weights ?? { ...DEFAULT_WEIGHTS },
+    operationLogs: old.operationLogs ?? clone(MOCK_DATA.operationLogs),
+  } as AppState;
+}
+
 function appendMessage(list: Message[], type: string, title: string, content: string): Message[] {
   return [{ id: newId("MSG"), type, title, content, read: false, createdAt: now() }, ...list];
 }
@@ -516,7 +551,7 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: "nanchong-pig-step2",
-      version: 3,
+      version: 4,
       partialize: (s) => ({
         currentRoleId: s.currentRoleId,
         bigFont: s.bigFont,
@@ -534,23 +569,8 @@ export const useAppStore = create<AppState>()(
         weights: s.weights,
         operationLogs: s.operationLogs,
       }),
-      /** 从 step2 旧数据升级：补齐第 3 步新增字段，保留已有业务数据 */
-      migrate: (persisted, version) => {
-        const old = persisted as Partial<AppState>;
-        if (version < 3) {
-          return {
-            ...old,
-            roles: old.roles ?? clone(MOCK_DATA.roles),
-            guides: old.guides ?? clone(MOCK_DATA.guides),
-            prices: old.prices ?? clone(MOCK_DATA.prices),
-            tickets: old.tickets ?? clone(MOCK_DATA.tickets),
-            notices: old.notices ?? clone(MOCK_DATA.notices),
-            weights: old.weights ?? { ...DEFAULT_WEIGHTS },
-            operationLogs: old.operationLogs ?? clone(MOCK_DATA.operationLogs),
-          } as AppState;
-        }
-        return old as AppState;
-      },
+      /** 旧数据升级：补齐第 3 步字段与第 4 步演示样本，保留已有业务数据 */
+      migrate: (persisted) => withDemoRecords(persisted as Partial<AppState>),
     },
   ),
 );

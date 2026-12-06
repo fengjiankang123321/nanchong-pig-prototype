@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { Card, SectionTitle } from "@/components/ui/card";
-import { BadgeCheck, Type } from "lucide-react";
+import { BadgeCheck, Presentation, Type } from "lucide-react";
 import { MOCK_DATA, useAppStore, useCurrentRole } from "@/lib/store";
 import { roleLabel } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
@@ -46,6 +47,13 @@ export default function ProfilePage() {
           <span className={cn(bigFont ? "text-brand" : "text-muted")}>{bigFont ? "已开启" : "已关闭"}</span>
         </button>
         <p className="mt-2 text-xs text-muted">开启后全站字号放大，方便现场演示阅读。</p>
+        <Link
+          href="/demo"
+          className="mt-3 flex min-h-touch w-full items-center justify-between rounded-xl border border-line bg-white px-3 text-base font-semibold text-ink"
+        >
+          <span className="flex items-center gap-2"><Presentation className="h-5 w-5 text-brand" />演示导航页</span>
+          <span className="text-muted">5 步讲解 →</span>
+        </Link>
       </Card>
 
       <button
@@ -61,7 +69,7 @@ export default function ProfilePage() {
         恢复初始演示数据
       </button>
       <p className="pb-2 text-center text-xs text-muted">
-        原型第 2 步 · localStorage key：nanchong-pig-step2
+        原型第 4 步 · localStorage key：nanchong-pig-step2
       </p>
     </div>
   );

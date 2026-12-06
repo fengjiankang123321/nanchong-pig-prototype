@@ -17,13 +17,13 @@ export function StepBar({
             <div className="flex items-center gap-1.5">
               <span
                 className={cn(
-                  "flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold",
+                  "flex h-9 w-9 items-center justify-center rounded-full text-base font-bold",
                   reached ? "bg-brand text-white" : "bg-page text-muted",
                 )}
               >
                 {index + 1}
               </span>
-              <span className={cn("text-sm", reached ? "font-semibold text-brand-deep" : "text-muted")}>
+              <span className={cn("text-base", reached ? "font-semibold text-brand-deep" : "text-muted")}>
                 {step}
               </span>
             </div>

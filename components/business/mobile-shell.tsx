@@ -27,12 +27,12 @@ export function MobileShell({
   const isHome = pathname === "/m" || pathname === "/m/home";
 
   return (
-    <div className="min-h-screen bg-page">
+    <div className="m-shell min-h-screen bg-page">
       <div className="relative mx-auto flex min-h-screen w-full max-w-mobile flex-col bg-page shadow-[0_0_40px_rgba(0,0,0,0.06)]">
         <header className="sticky top-0 z-30 flex min-h-14 items-center justify-between gap-2 border-b border-line bg-white px-3">
           <div className="flex min-w-0 items-center gap-2">
             {!isHome && (
-              <Link href="/m" className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-page" aria-label="返回">
+              <Link href="/m" className="flex h-11 w-11 items-center justify-center rounded-xl hover:bg-page active:bg-brand-soft" aria-label="返回">
                 <ArrowLeft className="h-5 w-5 text-ink" />
               </Link>
             )}
@@ -42,10 +42,10 @@ export function MobileShell({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/m/messages" className="relative flex h-11 w-11 items-center justify-center rounded-xl hover:bg-page" aria-label="消息中心">
-              <span className="text-xl">🔔</span>
+            <Link href="/m/messages" className="relative flex h-11 w-11 items-center justify-center rounded-xl hover:bg-page active:bg-brand-soft" aria-label="消息中心">
+              <span className="text-xl" aria-hidden="true">🔔</span>
               {unread > 0 && (
-                <span className="absolute right-0 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-money px-1 text-[10px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-money px-1 text-base font-bold leading-none text-white">
                   {unread}
                 </span>
               )}
@@ -76,7 +76,7 @@ export function MobileShell({
               );
             })}
           </div>
-          <p className="pb-1 text-center text-[11px] text-muted">
+          <p className="pb-1 text-center text-base text-muted">
             当前角色：{role.name} · {role.subjectType}
           </p>
         </nav>

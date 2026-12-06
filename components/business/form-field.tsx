@@ -24,9 +24,9 @@ export function FormField({
       </label>
       {children}
       {error ? (
-        <p className="text-sm text-money">{error}</p>
+        <p className="text-base text-money">{error}</p>
       ) : hint ? (
-        <p className="text-sm text-muted">{hint}</p>
+        <p className="text-base text-muted">{hint}</p>
       ) : null}
     </div>
   );

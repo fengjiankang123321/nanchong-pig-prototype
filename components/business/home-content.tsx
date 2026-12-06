@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Sprout, ShoppingBasket, ClipboardList, BarChart3, ChevronRight, FlaskConical } from "lucide-react";
+import { Sprout, ShoppingBasket, ClipboardList, BarChart3, ChevronRight } from "lucide-react";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { unreadCount, useAppStore, useCurrentRole } from "@/lib/store";
 import { roleLabel } from "@/lib/tokens";
@@ -76,7 +76,7 @@ export function HomeContent() {
       </Link>
 
       <div>
-        <SectionTitle title="请选择服务" subtitle="首页仅四个业务入口" />
+        <SectionTitle title="请选择服务" />
         <div className="grid grid-cols-2 gap-3">
           {entrances.map((item) => {
             const Icon = item.icon;
@@ -99,19 +99,6 @@ export function HomeContent() {
         </div>
       </div>
 
-      <Link
-        href="/m/test"
-        className="flex min-h-touch items-center justify-between rounded-card border border-dashed border-brand bg-white p-4"
-      >
-        <span className="flex items-center gap-2 text-base font-semibold text-brand-deep">
-          <FlaskConical className="h-5 w-5" /> 数据测试页
-        </span>
-        <span className="text-sm text-muted">查看 mock 数据 →</span>
-      </Link>
-
-      <p className="pb-2 text-center text-xs text-muted">
-        原型第 2 步 · 业务主线页面 · 数据均为本地 mock
-      </p>
     </div>
   );
 }

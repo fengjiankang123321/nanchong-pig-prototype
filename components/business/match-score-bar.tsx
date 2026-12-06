@@ -16,7 +16,7 @@ export function MatchScoreBar({
         const weight = weights ? (weights[key] ?? 0) / 100 : MATCH_WEIGHTS[key];
         return (
           <div key={key} className="flex items-center gap-2">
-            <span className="w-20 shrink-0 text-sm text-muted">{key}</span>
+            <span className="w-28 shrink-0 text-base text-muted">{key}</span>
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-page">
               <div
                 className={cn(
@@ -26,8 +26,8 @@ export function MatchScoreBar({
                 style={{ width: `${score}%` }}
               />
             </div>
-            <span className="w-8 shrink-0 text-right text-sm font-semibold tabular-nums text-ink">{score}</span>
-            <span className="w-10 shrink-0 text-right text-xs text-muted">×{weight.toFixed(2)}</span>
+            <span className="w-10 shrink-0 text-right text-base font-semibold tabular-nums text-ink">{score}</span>
+            <span className="w-12 shrink-0 text-right text-base text-muted">×{weight.toFixed(2)}</span>
           </div>
         );
       })}

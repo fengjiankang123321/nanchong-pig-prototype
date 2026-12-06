@@ -7,7 +7,7 @@ export function StatusTag({ status, className }: { status: OrderStatus; classNam
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold",
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-base font-semibold",
         tone.bg,
         tone.text,
         className,
@@ -30,7 +30,7 @@ const planMeta: Record<Plan["status"], { label: string; cls: string }> = {
 export function PlanStatusTag({ status }: { status: Plan["status"] }) {
   const meta = planMeta[status];
   return (
-    <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-sm font-semibold", meta.cls)}>
+    <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-base font-semibold", meta.cls)}>
       {meta.label}
     </span>
   );
@@ -45,7 +45,7 @@ const demandMeta: Record<Demand["status"], { label: string; cls: string }> = {
 export function DemandStatusTag({ status }: { status: Demand["status"] }) {
   const meta = demandMeta[status];
   return (
-    <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-sm font-semibold", meta.cls)}>
+    <span className={cn("inline-flex items-center rounded-full px-2.5 py-1 text-base font-semibold", meta.cls)}>
       {meta.label}
     </span>
   );

@@ -1,4 +1,5 @@
 [
   { "id": "T001", "orderCode": "NC-TRADE-26002", "subject": "到场复磅重量差异待核实", "status": "待处理", "handleNote": "", "createdAt": "2026-12-10 09:20" },
-  { "id": "T002", "orderCode": "NC-TRADE-26001", "subject": "买方申请延长账期至 30 天", "status": "处理中", "handleNote": "已联系买方核实授信额度", "createdAt": "2026-12-08 14:10" }
+  { "id": "T002", "orderCode": "NC-TRADE-26001", "subject": "买方申请延长账期至 30 天", "status": "处理中", "handleNote": "已联系买方核实授信额度", "createdAt": "2026-12-08 14:10" },
+  { "id": "T003", "orderCode": "NC-TRADE-26003", "subject": "复磅差异超 2%，买方申请复核", "status": "处理中", "handleNote": "已调取复磅记录与车辆轨迹，双方复核中", "createdAt": "2026-12-05 16:20" }
 ]

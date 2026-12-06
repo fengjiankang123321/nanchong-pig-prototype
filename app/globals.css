@@ -21,9 +21,30 @@ html.big-font {
   font-size: 18px;
 }
 
+/* 移动端正文统一不低于 16px；大字模式下全站小字号同步放大 */
+.m-shell .text-xs,
+.m-shell .text-sm,
+html.big-font .text-xs,
+html.big-font .text-sm {
+  font-size: 1rem;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, -8px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.toast-in {
+  animation: toast-in 180ms ease-out;
+}
+
 @layer utilities {
   .safe-bottom {
-    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  html.big-font .safe-bottom {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
   }
 
   .no-scrollbar::-webkit-scrollbar {

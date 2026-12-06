@@ -30,5 +30,37 @@
       { "status": "delivering", "label": "交割中", "time": "2026-12-10 07:40", "operator": "陈志强" }
     ],
     "ratingDone": false, "createdAt": "2026-12-09 09:00"
+  },
+  {
+    "id": "O003", "code": "NC-TRADE-26003", "planId": "P004", "demandId": "D003",
+    "sellerId": "farmer", "sellerName": "张建国", "buyerId": "slaughter", "buyerName": "李万福",
+    "breed": "内三元", "quantity": 120, "totalKg": 13200, "priceYuan": 15.2, "priceMode": "区间",
+    "amountYuan": 200640, "location": "南充市嘉陵区", "deliverDate": "2026-12-05", "paymentTerm": "现结",
+    "status": "abnormal",
+    "delivery": { "quarantineCert": "Q20261205003", "testReport": "T20261205003", "earTag": "5104001-5104120", "vehicleNo": "川R·C9012", "carrier": "嘉陵运输", "reweightKg": 12800, "deductionKg": 0, "qualityResult": "复磅差异超过 2%，等待双方复核" },
+    "settlement": { "statementNo": "", "settleWeightKg": 0, "amountYuan": 0, "invoiceType": "", "paymentTerm": "现结" },
+    "timeline": [
+      { "status": "pending", "label": "待确认", "time": "2026-12-04 10:20", "operator": "系统" },
+      { "status": "to_deliver", "label": "待交割", "time": "2026-12-04 15:40", "operator": "李万福" },
+      { "status": "delivering", "label": "交割中", "time": "2026-12-05 08:15", "operator": "张建国" },
+      { "status": "abnormal", "label": "异常", "time": "2026-12-05 16:10", "operator": "平台运营专员" }
+    ],
+    "ratingDone": false, "createdAt": "2026-12-04 10:20"
+  },
+  {
+    "id": "O004", "code": "NC-TRADE-26004", "planId": "P005", "demandId": "D004",
+    "sellerId": "farmer", "sellerName": "张建国", "buyerId": "slaughter", "buyerName": "李万福",
+    "breed": "外三元", "quantity": 150, "totalKg": 16500, "priceYuan": 15.4, "priceMode": "区间",
+    "amountYuan": 254100, "location": "南充市顺庆区", "deliverDate": "2026-11-24", "paymentTerm": "账期",
+    "status": "to_settle",
+    "delivery": { "quarantineCert": "Q20261124004", "testReport": "T20261124004", "earTag": "5105001-5105150", "vehicleNo": "川R·D3456", "carrier": "南充顺达物流", "reweightKg": 16420, "deductionKg": 60, "qualityResult": "验收合格" },
+    "settlement": { "statementNo": "NC-DZ-26004", "settleWeightKg": 16360, "amountYuan": 251944, "invoiceType": "增值税专用发票", "paymentTerm": "账期15天" },
+    "timeline": [
+      { "status": "pending", "label": "待确认", "time": "2026-11-22 09:30", "operator": "系统" },
+      { "status": "to_deliver", "label": "待交割", "time": "2026-11-22 14:00", "operator": "李万福" },
+      { "status": "delivering", "label": "交割中", "time": "2026-11-24 07:50", "operator": "张建国" },
+      { "status": "to_settle", "label": "待结算", "time": "2026-11-24 17:20", "operator": "平台运营专员" }
+    ],
+    "ratingDone": false, "createdAt": "2026-11-22 09:30"
   }
 ]
