@@ -6,8 +6,9 @@ import type { RoleKey } from "@/lib/tokens";
 import type {
   Role, Plan, Demand, Order, PricePoint, GuidePrice, MatchLog,
   Message, WalletFlow, Notice, Ticket, OperationLog, Delivery,
+  CreditLine, CreditOrder, Statement,
 } from "@/lib/types";
-import { calcSettlement, makeCode, nowText } from "@/lib/domain";
+import { calcSettlement, makeCode, nowText, type MatchFactorKey } from "@/lib/domain";
 
 import rolesData from "@/mock/roles.json";
 import plansData from "@/mock/plans.json";
@@ -21,6 +22,7 @@ import walletData from "@/mock/wallet.json";
 import noticesData from "@/mock/notices.json";
 import ticketsData from "@/mock/tickets.json";
 import operationLogsData from "@/mock/operationLogs.json";
+import creditsData from "@/mock/credits.json";
 
 /** 初始 mock 数据集中管理，供数据测试页与重置使用 */
 export const MOCK_DATA = {
@@ -36,6 +38,14 @@ export const MOCK_DATA = {
   notices: noticesData as Notice[],
   tickets: ticketsData as Ticket[],
   operationLogs: operationLogsData as OperationLog[],
+  creditLines: creditsData.lines as CreditLine[],
+  creditOrders: creditsData.orders as CreditOrder[],
+  statement: creditsData.statement as Statement,
+};
+
+/** 初始撮合权重（百分比整数，合计 100） */
+export const DEFAULT_WEIGHTS: Record<MatchFactorKey, number> = {
+  区域半径: 20, 体重匹配: 20, 数量匹配: 15, 价格交集: 20, 履约信用: 15, 历史合作: 10,
 };
 
 /** 深拷贝，避免把 mock 常量直接放进可变 state */
@@ -107,6 +117,15 @@ interface AppState {
   matchLogs: MatchLog[];
   toast: ToastState | null;
 
+  /** 第 3 步：后台可写状态 */
+  roles: Role[];
+  guides: GuidePrice[];
+  prices: PricePoint[];
+  tickets: Ticket[];
+  notices: Notice[];
+  operationLogs: OperationLog[];
+  weights: Record<MatchFactorKey, number>;
+
   setRole: (id: RoleKey) => void;
   toggleBigFont: () => void;
   resetDemo: () => void;
@@ -122,6 +141,21 @@ interface AppState {
   advanceOrder: (id: string, action: AdvanceAction, payload?: AdvancePayload) => void;
   markMessageRead: (id: string) => void;
   markAllMessagesRead: () => void;
+
+  /** 主体审核 */
+  auditRole: (id: string, status: "已通过" | "已驳回") => void;
+  toggleBlacklist: (id: string) => void;
+  /** 撮合权重 */
+  setWeight: (key: MatchFactorKey, value: number) => void;
+  resetWeights: () => void;
+  /** 价格录入 */
+  updateGuide: (breed: string, weightBand: string, patch: Partial<Pick<GuidePrice, "min" | "max" | "trend">>) => void;
+  updatePrice: (date: string, priceYuan: number) => void;
+  /** 工单 */
+  processTicket: (id: string, note: string) => void;
+  archiveTicket: (id: string) => void;
+  /** 公告 */
+  addNotice: (title: string, tag: string, content: string) => void;
 }
 
 const now = () => nowText();
@@ -147,6 +181,13 @@ export const useAppStore = create<AppState>()(
       wallet: clone(MOCK_DATA.wallet),
       matchLogs: clone(MOCK_DATA.matchLogs),
       toast: null,
+      roles: clone(MOCK_DATA.roles),
+      guides: clone(MOCK_DATA.guides),
+      prices: clone(MOCK_DATA.prices),
+      tickets: clone(MOCK_DATA.tickets),
+      notices: clone(MOCK_DATA.notices),
+      operationLogs: clone(MOCK_DATA.operationLogs),
+      weights: { ...DEFAULT_WEIGHTS },
 
       setRole: (id) => set({ currentRoleId: id }),
       toggleBigFont: () => set((s) => ({ bigFont: !s.bigFont })),
@@ -161,6 +202,13 @@ export const useAppStore = create<AppState>()(
           wallet: clone(MOCK_DATA.wallet),
           matchLogs: clone(MOCK_DATA.matchLogs),
           toast: null,
+          roles: clone(MOCK_DATA.roles),
+          guides: clone(MOCK_DATA.guides),
+          prices: clone(MOCK_DATA.prices),
+          tickets: clone(MOCK_DATA.tickets),
+          notices: clone(MOCK_DATA.notices),
+          operationLogs: clone(MOCK_DATA.operationLogs),
+          weights: { ...DEFAULT_WEIGHTS },
         }),
       showToast: (message) => set({ toast: { id: Date.now(), message } }),
       clearToast: () => set({ toast: null }),
@@ -375,10 +423,100 @@ export const useAppStore = create<AppState>()(
       markAllMessagesRead: () => {
         set((s) => ({ messages: s.messages.map((m) => ({ ...m, read: true })) }));
       },
+
+      /** 主体审核：通过或驳回，同步更新 verified 标记 */
+      auditRole: (id, status) => {
+        set((s) => ({
+          roles: s.roles.map((r) =>
+            r.id === id ? { ...r, auditStatus: status, verified: status === "已通过" } : r),
+          operationLogs: [
+            {
+              id: newId("LOG"), module: "主体审核", action: status === "已通过" ? "审核通过" : "审核驳回",
+              operator: "平台运营专员", target: s.roles.find((r) => r.id === id)?.name ?? id, createdAt: now(),
+            },
+            ...s.operationLogs,
+          ],
+        }));
+      },
+
+      toggleBlacklist: (id) => {
+        const target = get().roles.find((r) => r.id === id);
+        if (!target) return;
+        const next = !target.blacklisted;
+        set((s) => ({
+          roles: s.roles.map((r) => (r.id === id ? { ...r, blacklisted: next } : r)),
+          operationLogs: [
+            {
+              id: newId("LOG"), module: "主体管理", action: next ? "加入黑名单" : "移出黑名单",
+              operator: "平台运营专员", target: target.name, createdAt: now(),
+            },
+            ...s.operationLogs,
+          ],
+        }));
+      },
+
+      /** 撮合权重：单项 0-100，拖动后合计实时计算，打分时归一化 */
+      setWeight: (key, value) => {
+        const clamped = Math.max(0, Math.min(100, Math.round(value)));
+        set((s) => ({ weights: { ...s.weights, [key]: clamped } }));
+      },
+      resetWeights: () => set({ weights: { ...DEFAULT_WEIGHTS } }),
+
+      /** 价格录入：指导价行内编辑 */
+      updateGuide: (breed, weightBand, patch) => {
+        set((s) => ({
+          guides: s.guides.map((g) =>
+            g.breed === breed && g.weightBand === weightBand ? { ...g, ...patch } : g),
+          operationLogs: [
+            {
+              id: newId("LOG"), module: "价格指导", action: "修改指导价",
+              operator: "平台运营专员", target: `${breed} ${weightBand}`, createdAt: now(),
+            },
+            ...s.operationLogs,
+          ],
+        }));
+      },
+
+      /** 价格录入：当日行情价编辑，保存后行情页折线同步 */
+      updatePrice: (date, priceYuan) => {
+        set((s) => ({
+          prices: s.prices.map((p) => (p.date === date ? { ...p, priceYuan } : p)),
+        }));
+      },
+
+      /** 工单处理：待处理 -> 处理中，写入处理意见 */
+      processTicket: (id, note) => {
+        set((s) => ({
+          tickets: s.tickets.map((t) =>
+            t.id === id ? { ...t, status: "处理中", handleNote: note.trim() } : t),
+        }));
+      },
+      archiveTicket: (id) => {
+        set((s) => ({
+          tickets: s.tickets.map((t) => (t.id === id ? { ...t, status: "已归档" } : t)),
+        }));
+      },
+
+      /** 公告发布 */
+      addNotice: (title, tag, content) => {
+        set((s) => ({
+          notices: [
+            { id: newId("N"), title: title.trim(), tag, content: content.trim(), date: now().slice(0, 10) },
+            ...s.notices,
+          ],
+          operationLogs: [
+            {
+              id: newId("LOG"), module: "公告管理", action: "发布公告",
+              operator: "平台运营专员", target: title.trim(), createdAt: now(),
+            },
+            ...s.operationLogs,
+          ],
+        }));
+      },
     }),
     {
       name: "nanchong-pig-step2",
-      version: 2,
+      version: 3,
       partialize: (s) => ({
         currentRoleId: s.currentRoleId,
         bigFont: s.bigFont,
@@ -388,7 +526,31 @@ export const useAppStore = create<AppState>()(
         messages: s.messages,
         wallet: s.wallet,
         matchLogs: s.matchLogs,
+        roles: s.roles,
+        guides: s.guides,
+        prices: s.prices,
+        tickets: s.tickets,
+        notices: s.notices,
+        weights: s.weights,
+        operationLogs: s.operationLogs,
       }),
+      /** 从 step2 旧数据升级：补齐第 3 步新增字段，保留已有业务数据 */
+      migrate: (persisted, version) => {
+        const old = persisted as Partial<AppState>;
+        if (version < 3) {
+          return {
+            ...old,
+            roles: old.roles ?? clone(MOCK_DATA.roles),
+            guides: old.guides ?? clone(MOCK_DATA.guides),
+            prices: old.prices ?? clone(MOCK_DATA.prices),
+            tickets: old.tickets ?? clone(MOCK_DATA.tickets),
+            notices: old.notices ?? clone(MOCK_DATA.notices),
+            weights: old.weights ?? { ...DEFAULT_WEIGHTS },
+            operationLogs: old.operationLogs ?? clone(MOCK_DATA.operationLogs),
+          } as AppState;
+        }
+        return old as AppState;
+      },
     },
   ),
 );

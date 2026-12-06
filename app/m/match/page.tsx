@@ -18,12 +18,13 @@ export default function MatchPage() {
   const plans = useAppStore((s) => s.plans);
   const acceptMatch = useAppStore((s) => s.acceptMatch);
   const showToast = useAppStore((s) => s.showToast);
+  const weights = useAppStore((s) => s.weights);
 
   const myDemand = demands.find((d) => d.buyerId === roleId && d.status === "matching") ?? demands.find((d) => d.status === "matching");
 
   const candidates = useMemo(
-    () => (myDemand ? buildMatchCandidates(myDemand, plans, MOCK_DATA.roles, 3) : []),
-    [myDemand, plans],
+    () => (myDemand ? buildMatchCandidates(myDemand, plans, MOCK_DATA.roles, 3, weights) : []),
+    [myDemand, plans, weights],
   );
 
   const accept = (planId: string, priceYuan: number) => {

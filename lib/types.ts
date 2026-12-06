@@ -12,6 +12,8 @@ export interface Role {
   certExpireDate: string;
   verified: boolean;
   blacklisted: boolean;
+  /** 主体审核状态：后台审核操作后即时变化 */
+  auditStatus: "待审核" | "已通过" | "已驳回";
 }
 
 export interface Plan {
@@ -156,14 +158,48 @@ export interface Notice {
   title: string;
   date: string;
   tag: string;
+  /** 公告正文 */
+  content: string;
 }
 
 export interface Ticket {
   id: string;
   orderCode: string;
   subject: string;
-  status: "待处理" | "处理中" | "已关闭";
+  status: "待处理" | "处理中" | "已归档";
+  /** 处理意见 */
+  handleNote: string;
   createdAt: string;
+}
+
+/** 授信额度与账期汇总 */
+export interface CreditLine {
+  roleId: string;
+  name: string;
+  limitYuan: number;
+  usedYuan: number;
+  updatedAt: string;
+}
+
+/** 账期订单视图 */
+export interface CreditOrder {
+  id: string;
+  orderCode: string;
+  counterparty: string;
+  amountYuan: number;
+  termDays: number;
+  startDate: string;
+  dueDate: string;
+  settled: boolean;
+}
+
+/** 对账单：期初 + 本期 + 期末 */
+export interface Statement {
+  period: string;
+  openingYuan: number;
+  incomeYuan: number;
+  expenseYuan: number;
+  closingYuan: number;
 }
 
 export interface OperationLog {

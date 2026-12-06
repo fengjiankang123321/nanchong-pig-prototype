@@ -1,7 +1,7 @@
 import {
   Home, Sprout, ShoppingBasket, ClipboardList, BarChart3, UserRound,
-  LayoutDashboard, ClipboardCheck, SlidersHorizontal, Users, Ticket,
-  FileClock, FileBarChart2,
+  LayoutDashboard, ClipboardCheck, SlidersHorizontal, Ticket,
+  FileBarChart2, WalletCards, Megaphone,
 } from "lucide-react";
 import type { RoleKey } from "@/lib/tokens";
 
@@ -35,14 +35,14 @@ export function mobileTabsFor(role: RoleKey): MenuItem[] {
 /** 后台左侧 9 项菜单，按角色过滤：管理端用户只看统计 */
 const ALL_ADMIN_MENUS: (MenuItem & { roles: RoleKey[] })[] = [
   { href: "/admin", label: "数据看板", icon: LayoutDashboard, roles: ["operator", "regulator"] },
-  { href: "/admin/review", label: "计划审核", icon: ClipboardCheck, roles: ["operator"] },
-  { href: "/admin/match", label: "撮合调度", icon: SlidersHorizontal, roles: ["operator"] },
+  { href: "/admin/review", label: "主体审核", icon: ClipboardCheck, roles: ["operator"] },
+  { href: "/admin/match", label: "撮合管理", icon: SlidersHorizontal, roles: ["operator"] },
   { href: "/admin/orders", label: "订单管理", icon: ClipboardList, roles: ["operator"] },
-  { href: "/admin/coming?name=主体管理", label: "主体管理", icon: Users, roles: ["operator"] },
-  { href: "/admin/coming?name=价格指导", label: "价格指导", icon: BarChart3, roles: ["operator", "regulator"] },
-  { href: "/admin/coming?name=纠纷工单", label: "纠纷工单", icon: Ticket, roles: ["operator"] },
+  { href: "/admin/prices", label: "价格录入", icon: BarChart3, roles: ["operator", "regulator"] },
+  { href: "/admin/settlement", label: "结算与账期", icon: WalletCards, roles: ["operator", "regulator"] },
+  { href: "/admin/tickets", label: "纠纷工单", icon: Ticket, roles: ["operator"] },
+  { href: "/admin/notice", label: "公告管理", icon: Megaphone, roles: ["operator", "regulator"] },
   { href: "/admin/report", label: "月度报表", icon: FileBarChart2, roles: ["operator", "regulator"] },
-  { href: "/admin/coming?name=操作日志", label: "操作日志", icon: FileClock, roles: ["operator"] },
 ];
 
 export function adminMenusFor(role: RoleKey): MenuItem[] {

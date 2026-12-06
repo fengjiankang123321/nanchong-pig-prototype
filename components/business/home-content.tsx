@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Sprout, ShoppingBasket, ClipboardList, BarChart3, ChevronRight, FlaskConical } from "lucide-react";
 import { Card, SectionTitle } from "@/components/ui/card";
-import { MOCK_DATA, unreadCount, useAppStore, useCurrentRole } from "@/lib/store";
+import { unreadCount, useAppStore, useCurrentRole } from "@/lib/store";
 import { roleLabel } from "@/lib/tokens";
 
 const entrances = [
@@ -21,6 +21,7 @@ export function HomeContent() {
   const demands = useAppStore((s) => s.demands);
   const orders = useAppStore((s) => s.orders);
   const messages = useAppStore((s) => s.messages);
+  const notices = useAppStore((s) => s.notices);
 
   const myPlans = plans.filter((p) => p.sellerId === roleId);
   const todos = [
@@ -29,7 +30,7 @@ export function HomeContent() {
     { label: "待确认订单", count: orders.filter((o) => o.status === "pending").length, href: "/m/orders" },
     { label: "未读消息", count: unreadCount(messages), href: "/m/messages" },
   ];
-  const notice = MOCK_DATA.notices[0];
+  const notice = notices[0];
 
   return (
     <div className="space-y-4 p-4">
@@ -61,15 +62,18 @@ export function HomeContent() {
         </div>
       </Card>
 
-      <Card>
-        <div className="flex items-start gap-2">
-          <span className="rounded bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-deep">公告</span>
-          <div className="min-w-0">
-            <p className="truncate text-base font-semibold text-ink">{notice.title}</p>
-            <p className="mt-0.5 text-xs text-muted">{notice.date} · 平台运营方</p>
+      <Link href="/m/notice">
+        <Card>
+          <div className="flex items-start gap-2">
+            <span className="rounded bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-deep">公告</span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-base font-semibold text-ink">{notice.title}</p>
+              <p className="mt-0.5 text-xs text-muted">{notice.date} · 平台运营方</p>
+            </div>
+            <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
           </div>
-        </div>
-      </Card>
+        </Card>
+      </Link>
 
       <div>
         <SectionTitle title="请选择服务" subtitle="首页仅四个业务入口" />

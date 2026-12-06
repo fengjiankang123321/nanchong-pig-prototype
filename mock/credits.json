@@ -1,0 +1,12 @@
+{
+  "lines": [
+    { "roleId": "slaughter", "name": "李万福", "limitYuan": 500000, "usedYuan": 116000, "updatedAt": "2026-12-01" },
+    { "roleId": "broker", "name": "陈志强", "limitYuan": 200000, "usedYuan": 0, "updatedAt": "2026-11-20" }
+  ],
+  "orders": [
+    { "id": "C001", "orderCode": "NC-TRADE-26002", "counterparty": "陈志强", "amountYuan": 116000, "termDays": 30, "startDate": "2026-12-10", "dueDate": "2027-01-09", "settled": false },
+    { "id": "C002", "orderCode": "NC-TRADE-25998", "counterparty": "南部县某养殖户", "amountYuan": 88000, "termDays": 15, "startDate": "2026-11-15", "dueDate": "2026-11-30", "settled": false },
+    { "id": "C003", "orderCode": "NC-TRADE-25990", "counterparty": "嘉陵区某养殖户", "amountYuan": 45000, "termDays": 30, "startDate": "2026-10-20", "dueDate": "2026-11-19", "settled": true }
+  ],
+  "statement": { "period": "2026-12", "openingYuan": 320000, "incomeYuan": 370188, "expenseYuan": 121200, "closingYuan": 568988 }
+}

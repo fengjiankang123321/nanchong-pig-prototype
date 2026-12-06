@@ -1,12 +1,19 @@
 import { cn } from "@/lib/utils";
-import { MATCH_FACTOR_KEYS, MATCH_WEIGHTS } from "@/lib/domain";
+import { MATCH_FACTOR_KEYS, MATCH_WEIGHTS, type MatchFactorKey } from "@/lib/domain";
 
 /** 六因子得分横条：每项一条进度条，标注权重与得分 */
-export function MatchScoreBar({ factors }: { factors: Record<string, number> }) {
+export function MatchScoreBar({
+  factors,
+  weights,
+}: {
+  factors: Record<string, number>;
+  weights?: Record<MatchFactorKey, number>;
+}) {
   return (
     <div className="space-y-2">
       {MATCH_FACTOR_KEYS.map((key) => {
         const score = factors[key] ?? 0;
+        const weight = weights ? (weights[key] ?? 0) / 100 : MATCH_WEIGHTS[key];
         return (
           <div key={key} className="flex items-center gap-2">
             <span className="w-20 shrink-0 text-sm text-muted">{key}</span>
@@ -20,7 +27,7 @@ export function MatchScoreBar({ factors }: { factors: Record<string, number> }) 
               />
             </div>
             <span className="w-8 shrink-0 text-right text-sm font-semibold tabular-nums text-ink">{score}</span>
-            <span className="w-10 shrink-0 text-right text-xs text-muted">×{MATCH_WEIGHTS[key]}</span>
+            <span className="w-10 shrink-0 text-right text-xs text-muted">×{weight.toFixed(2)}</span>
           </div>
         );
       })}

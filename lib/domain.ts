@@ -81,13 +81,26 @@ function hash(text: string): number {
   return Math.abs(sum);
 }
 
-/** 加权总分 */
-export function weightedScore(factors: Record<string, number>): number {
+/**
+ * 加权总分。传入 weights 时按合计归一化，避免滑杆调整后合计不等于 1 造成失真；
+ * 不传则使用默认六因子权重。
+ */
+export function weightedScore(
+  factors: Record<string, number>,
+  weights: Record<MatchFactorKey, number> = MATCH_WEIGHTS,
+): number {
+  const sum = MATCH_FACTOR_KEYS.reduce((acc, key) => acc + (weights[key] ?? 0), 0);
+  if (sum <= 0) return 0;
   let total = 0;
   MATCH_FACTOR_KEYS.forEach((key) => {
-    total += (factors[key] ?? 0) * MATCH_WEIGHTS[key];
+    total += (factors[key] ?? 0) * ((weights[key] ?? 0) / sum);
   });
   return Math.round(total * 10) / 10;
+}
+
+/** 权重合计（百分比），用于后台滑杆合计显示 */
+export function weightPercent(weights: Record<MatchFactorKey, number>): number {
+  return Math.round(MATCH_FACTOR_KEYS.reduce((acc, key) => acc + (weights[key] ?? 0), 0) * 100);
 }
 
 export interface MatchCandidate {
@@ -157,6 +170,7 @@ export function buildMatchCandidates(
   plans: Plan[],
   roles: Role[],
   limit = 3,
+  weights?: Record<MatchFactorKey, number>,
 ): MatchCandidate[] {
   const pool = plans.filter((p) => p.status === "in_pool");
   return pool
@@ -166,7 +180,7 @@ export function buildMatchCandidates(
       return {
         plan,
         factors,
-        score: weightedScore(factors),
+        score: weightedScore(factors, weights),
         distanceKm: 5 + (hash(plan.id + demand.id) % 28),
         priceYuan: dealPrice(plan, demand),
         reason: "",

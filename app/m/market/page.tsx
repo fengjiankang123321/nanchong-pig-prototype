@@ -7,7 +7,7 @@ import {
 } from "recharts";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { TabStrip, type TabItem } from "@/components/business/tab-strip";
-import { MOCK_DATA } from "@/lib/store";
+import { useAppStore } from "@/lib/store";
 import type { GuidePrice } from "@/lib/types";
 
 function TrendIcon({ trend }: { trend: GuidePrice["trend"] }) {
@@ -20,8 +20,9 @@ const trendLabel: Record<GuidePrice["trend"], string> = { up: "上行", down: "�
 
 export default function MarketPage() {
   const [breed, setBreed] = useState("外三元");
-  const guides = MOCK_DATA.guides;
-  const prices = MOCK_DATA.prices.filter((p) => p.breed === breed);
+  const guides = useAppStore((s) => s.guides);
+  const allPrices = useAppStore((s) => s.prices);
+  const prices = allPrices.filter((p) => p.breed === breed);
   const chartData = prices.map((p) => ({ date: p.date.slice(5), price: p.priceYuan }));
   const latest = prices[prices.length - 1]?.priceYuan ?? 0;
   const first = prices[0]?.priceYuan ?? 0;
