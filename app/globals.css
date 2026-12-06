@@ -25,4 +25,13 @@ html.big-font {
   .safe-bottom {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
   }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }

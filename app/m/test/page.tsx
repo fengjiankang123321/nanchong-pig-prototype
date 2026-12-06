@@ -27,7 +27,7 @@ export default function TestPage() {
       <Card className="bg-brand-soft/50">
         <SectionTitle title="数据测试页" subtitle="Zustand store 读取 localStorage + mock JSON" />
         <p className="text-base text-ink">当前角色 ID：<span className="font-bold text-brand-deep">{roleId}</span></p>
-        <p className="mt-1 text-sm text-muted">localStorage key：nanchong-pig-step1，切换角色后刷新页面仍保持。</p>
+        <p className="mt-1 text-sm text-muted">localStorage key：nanchong-pig-step2，切换角色后刷新页面仍保持。</p>
       </Card>
 
       {sections.map((section) => (

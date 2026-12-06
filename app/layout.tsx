@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FontSync } from "@/components/business/font-sync";
+import { ToastHost } from "@/components/business/toast";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="zh-CN">
       <body>
         <FontSync />
+        <ToastHost />
         {children}
       </body>
     </html>

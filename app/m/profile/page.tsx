@@ -51,7 +51,7 @@ export default function ProfilePage() {
       <button
         type="button"
         onClick={() => {
-          if (window.confirm("确定恢复初始演示数据吗？角色与大字模式将重置。")) {
+          if (window.confirm("确定恢复初始演示数据吗？计划、需求、订单、消息与角色全部重置。")) {
             resetDemo();
             window.alert("已恢复初始演示数据");
           }
@@ -61,7 +61,7 @@ export default function ProfilePage() {
         恢复初始演示数据
       </button>
       <p className="pb-2 text-center text-xs text-muted">
-        原型第 1 步 · localStorage key：nanchong-pig-step1
+        原型第 2 步 · localStorage key：nanchong-pig-step2
       </p>
     </div>
   );

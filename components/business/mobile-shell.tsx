@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { mobileTabsFor } from "@/lib/menus";
-import { MOCK_DATA, useAppStore, useCurrentRole } from "@/lib/store";
+import { unreadCount, useAppStore, useCurrentRole } from "@/lib/store";
 import { RoleSwitcher } from "@/components/business/role-switcher";
 
 /** 移动端外壳：375–430px 居中、顶部标题栏、底部 4 tab */
@@ -22,8 +22,9 @@ export function MobileShell({
   const role = useCurrentRole();
   const roleId = useAppStore((s) => s.currentRoleId);
   const tabs = mobileTabsFor(roleId);
-  const unread = MOCK_DATA.messages.filter((m) => !m.read).length;
-  const isHome = pathname === "/m";
+  const messages = useAppStore((s) => s.messages);
+  const unread = unreadCount(messages);
+  const isHome = pathname === "/m" || pathname === "/m/home";
 
   return (
     <div className="min-h-screen bg-page">
@@ -41,14 +42,14 @@ export function MobileShell({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="relative text-xl" aria-label="消息">
-              🔔
+            <Link href="/m/messages" className="relative flex h-11 w-11 items-center justify-center rounded-xl hover:bg-page" aria-label="消息中心">
+              <span className="text-xl">🔔</span>
               {unread > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-money px-1 text-[10px] font-bold text-white">
+                <span className="absolute right-0 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-money px-1 text-[10px] font-bold text-white">
                   {unread}
                 </span>
               )}
-            </span>
+            </Link>
             <RoleSwitcher />
           </div>
         </header>
