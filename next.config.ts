@@ -1,14 +1,13 @@
 import type { NextConfig } from "next";
 
-/** GitHub Pages 项目站点路径，本地开发仍可通过 / 直接访问 */
-const basePath = "/nanchong-pig-prototype";
+/** 默认保留 GitHub Pages 项目站点路径；EdgeOne 部署时传空值走根路径 */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/nanchong-pig-prototype";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "export",
   trailingSlash: true,
-  basePath,
-  assetPrefix: `${basePath}/`,
+  ...(basePath ? { basePath, assetPrefix: `${basePath}/` } : {}),
   images: {
     unoptimized: true,
   },
